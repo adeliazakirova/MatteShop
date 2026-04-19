@@ -1,0 +1,79 @@
+﻿<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="MatteShop.Views.ClientPanel"
+        Title="Лавка Матье - Клиент"
+        Width="900"
+        Height="650"
+        WindowStartupLocation="CenterScreen">
+    
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        
+        <!-- Верхняя панель -->
+        <Border Grid.Row="0" Background="#2C3E50" Padding="15">
+            <Grid ColumnDefinitions="*,Auto,Auto">
+                
+                <!-- Красивый логотип -->
+                <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="10">
+                    <TextBlock Text="🔮" FontSize="28" Foreground="#FFD700" FontFamily="Arial"/>
+                    <StackPanel>
+                        <TextBlock Text="Матье" FontSize="20" FontWeight="Bold" Foreground="White" FontFamily="Arial"/>
+                        <TextBlock Text="Косплей и кастомизация" FontSize="10" Foreground="LightGray" FontFamily="Arial"/>
+                    </StackPanel>
+                </StackPanel>
+                
+                <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="20" Margin="0,0,20,0" VerticalAlignment="Center">
+                    <TextBlock Text="Баланс:" Foreground="White" VerticalAlignment="Center" FontFamily="Arial"/>
+                    <TextBlock x:Name="BalanceTextBlock" Text="0 ₽" Foreground="#4CAF50" FontWeight="Bold" FontSize="16" VerticalAlignment="Center" FontFamily="Arial"/>
+                    <Button x:Name="TopUpButton" Content="Пополнить" Background="#4CAF50" Foreground="White" Padding="10,5"/>
+                </StackPanel>
+                
+                <Button Grid.Column="2" x:Name="LogoutButton" Content="Выход" Background="#E74C3C" Foreground="White" Padding="10,5" VerticalAlignment="Center"/>
+            </Grid>
+        </Border>
+        
+        <!-- Навигация -->
+        <StackPanel Grid.Row="1" Orientation="Horizontal" Spacing="10" Margin="15" HorizontalAlignment="Center">
+            <Button x:Name="ServicesNavBtn" Content="Услуги" Background="#2196F3" Foreground="White" Padding="20,8"/>
+            <Button x:Name="AppointmentsNavBtn" Content="Мои записи" Background="#607D8B" Foreground="White" Padding="20,8"/>
+            <Button x:Name="ReviewsNavBtn" Content="Мои отзывы" Background="#607D8B" Foreground="White" Padding="20,8"/>
+        </StackPanel>
+        
+        <!-- Контент -->
+        <ScrollViewer Grid.Row="2">
+            <StackPanel>
+                <!-- Услуги -->
+                <StackPanel x:Name="ServicesPanel" Margin="15">
+                    <TextBlock Text="Услуги" FontSize="20" FontWeight="Bold" Margin="0,0,0,15" FontFamily="Arial"/>
+                    <StackPanel x:Name="ServicesContainer" Spacing="15"/>
+                    
+                    <!-- Пагинация внизу -->
+                    <Border Margin="0,20,0,0" Padding="10">
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Spacing="15">
+                            <Button x:Name="PrevBtn" Content="◀ Назад" Background="#607D8B" Foreground="White" Padding="15,8" CornerRadius="8" IsEnabled="False"/>
+                            <TextBlock x:Name="PageInfoText" Text="Страница 1" FontSize="14" VerticalAlignment="Center" Foreground="Gray" FontFamily="Arial"/>
+                            <Button x:Name="NextBtn" Content="Вперед ▶" Background="#607D8B" Foreground="White" Padding="15,8" CornerRadius="8"/>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+                
+                <!-- Мои записи -->
+                <StackPanel x:Name="AppointmentsPanel" Margin="15" IsVisible="False">
+                    <TextBlock Text="Мои записи" FontSize="20" FontWeight="Bold" Margin="0,0,0,15" FontFamily="Arial"/>
+                    <StackPanel x:Name="AppointmentsContainer"/>
+                </StackPanel>
+                
+                <!-- Мои отзывы -->
+                <StackPanel x:Name="ReviewsPanel" Margin="15" IsVisible="False">
+                    <TextBlock Text="Мои отзывы" FontSize="20" FontWeight="Bold" Margin="0,0,0,15" FontFamily="Arial"/>
+                    <StackPanel x:Name="ReviewsContainer"/>
+                </StackPanel>
+                
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</Window>

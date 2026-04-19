@@ -1,0 +1,32 @@
+﻿<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="MatteShop.Views.RegisterWindow"
+        Title="Лавка «Матье» - Регистрация"
+        Width="400"
+        Height="600"
+        CanResize="False"
+        WindowStartupLocation="CenterOwner">
+    
+    <StackPanel Margin="30" VerticalAlignment="Center">
+        
+        <TextBlock Text="📝 Создание аккаунта" FontSize="20" FontWeight="Bold" HorizontalAlignment="Center" Margin="0,0,0,20"/>
+        
+        <TextBlock Text="ФИО" FontWeight="Bold" Margin="0,0,0,5"/>
+        <TextBox x:Name="FullNameTextBox" PlaceholderText="Иванов Иван Иванович" Margin="0,0,0,15"/>
+        
+        <TextBlock Text="Email" FontWeight="Bold" Margin="0,0,0,5"/>
+        <TextBox x:Name="EmailTextBox" PlaceholderText="example@mail.ru" Margin="0,0,0,15"/>
+        
+        <TextBlock Text="Пароль" FontWeight="Bold" Margin="0,0,0,5"/>
+        <TextBox x:Name="PasswordTextBox" PlaceholderText="••••••••" Margin="0,0,0,15"/>
+        
+        <TextBlock Text="Подтверждение пароля" FontWeight="Bold" Margin="0,0,0,5"/>
+        <TextBox x:Name="ConfirmPasswordTextBox" PlaceholderText="••••••••" Margin="0,0,0,20"/>
+        
+        <Button x:Name="RegisterButton" Content="Зарегистрироваться" Background="#4CAF50" Foreground="White" Margin="0,0,0,10" Height="40"/>
+        <Button x:Name="CancelButton" Content="Отмена" Background="Gray" Foreground="White" Margin="0,0,0,20" Height="40"/>
+        
+        <TextBlock x:Name="ErrorTextBlock" Foreground="Red" HorizontalAlignment="Center" TextWrapping="Wrap" IsVisible="False"/>
+        
+    </StackPanel>
+</Window>

@@ -1,0 +1,36 @@
+﻿<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="MatteShop.Views.MainWindow"
+        Title="Лавка «Матье» - Вход"
+        Width="400"
+        Height="500"
+        CanResize="False"
+        WindowStartupLocation="CenterScreen">
+    
+    <StackPanel Margin="30" VerticalAlignment="Center">
+        
+        <TextBlock Text="🔮 Лавка «Матье»" 
+                   FontSize="24" 
+                   FontWeight="Bold"
+                   HorizontalAlignment="Center"
+                   Margin="0,0,0,5"/>
+        
+        <TextBlock Text="Косплей и кастомизация" 
+                   FontSize="14" 
+                   Foreground="Gray"
+                   HorizontalAlignment="Center"
+                   Margin="0,0,0,30"/>
+        
+        <TextBlock Text="Email" FontWeight="Bold" Margin="0,0,0,5"/>
+        <TextBox x:Name="EmailTextBox" PlaceholderText="example@mail.ru" Margin="0,0,0,15"/>
+        
+        <TextBlock Text="Пароль" FontWeight="Bold" Margin="0,0,0,5"/>
+        <TextBox x:Name="PasswordTextBox" PlaceholderText="••••••••" Margin="0,0,0,20"/>
+        
+        <Button x:Name="LoginButton" Content="Войти" Background="#4CAF50" Foreground="White" Margin="0,0,0,10" Height="40"/>
+        <Button x:Name="RegisterButton" Content="Зарегистрироваться" Background="#2196F3" Foreground="White" Margin="0,0,0,20" Height="40"/>
+        
+        <TextBlock x:Name="ErrorTextBlock" Foreground="Red" HorizontalAlignment="Center" TextWrapping="Wrap" IsVisible="False"/>
+        
+    </StackPanel>
+</Window>

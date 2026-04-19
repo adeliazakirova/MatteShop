@@ -1,0 +1,55 @@
+﻿<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="MatteShop.Views.MasterPanel"
+        Title="Матье - Мастер"
+        Width="900"
+        Height="650"
+        WindowStartupLocation="CenterScreen">
+    
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        
+        <!-- Верхняя панель -->
+        <Border Grid.Row="0" Background="#2C3E50" Padding="15">
+            <Grid ColumnDefinitions="*,Auto">
+                
+                <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="10">
+                    <TextBlock Text="🔮" FontSize="28" Foreground="#FFD700" FontFamily="Arial"/>
+                    <StackPanel>
+                        <TextBlock Text="Матье" FontSize="20" FontWeight="Bold" Foreground="White" FontFamily="Arial"/>
+                        <TextBlock Text="Панель мастера" FontSize="10" Foreground="LightGray" FontFamily="Arial"/>
+                    </StackPanel>
+                </StackPanel>
+                
+                <Button Grid.Column="1" x:Name="ExitButton" Content="Выход" Background="#E74C3C" Foreground="White" Padding="10,5" CornerRadius="8"/>
+            </Grid>
+        </Border>
+        
+        <!-- Основной контент -->
+        <Grid Grid.Row="1" Margin="20">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="220"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            
+            <!-- Левое меню -->
+            <Border Grid.Column="0" Background="#F5F5F5" CornerRadius="10" Padding="10">
+                <StackPanel Spacing="10">
+                    <Button x:Name="ClientsButton" Content="👥 Мои клиенты" Background="#2196F3" Foreground="White" Padding="15,12" CornerRadius="8" HorizontalAlignment="Stretch"/>
+                    <Button x:Name="ServicesButton" Content="📋 Мои услуги" Background="#607D8B" Foreground="White" Padding="15,12" CornerRadius="8" HorizontalAlignment="Stretch"/>
+                    <Button x:Name="QualificationButton" Content="⬆️ Повышение квалификации" Background="#FF9800" Foreground="White" Padding="15,12" CornerRadius="8" HorizontalAlignment="Stretch"/>
+                </StackPanel>
+            </Border>
+            
+            <!-- Правый контент - РАМКА БОЛЬШЕ -->
+            <Border Grid.Column="1" Background="White" CornerRadius="10" BorderBrush="#DDD" BorderThickness="1" Margin="15,0,0,0" MinHeight="500">
+                <ScrollViewer>
+                    <StackPanel x:Name="ContentPanel" Margin="20"/>
+                </ScrollViewer>
+            </Border>
+        </Grid>
+    </Grid>
+</Window>
